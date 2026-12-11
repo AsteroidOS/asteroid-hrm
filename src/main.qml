@@ -34,6 +34,8 @@ Application {
 
     property int bpm: 0
     property int lastBpm: 0
+    // Blood oxygen saturation in percent, on watches with an SpO2 sensor.
+    property int spo2: 0
     property bool pulseToggle: true
     property real arcBpmGap: app.lastBpm > 0 ? 28 : 0
     property real arcBpmOffset: app.lastBpm > app.bpm ? 75 : 15
@@ -67,6 +69,11 @@ Application {
                 DisplayBlanking.preventBlanking = false
             }
         }
+    }
+
+    Spo2Sensor {
+        active: true
+        onReadingChanged: app.spo2 = reading.spo2
     }
 
     Timer {
@@ -189,6 +196,19 @@ Application {
                     }
                 }
             }
+        }
+
+        Text {
+            id: spo2Text
+            visible: app.spo2 > 0
+            anchors {
+                centerIn: parent
+                verticalCenterOffset: -Dims.h(31)
+            }
+            color: "#ffffff"
+            font.pixelSize: Dims.h(7)
+            font.styleName: "Bold"
+            text: "SpO\u2082 " + app.spo2 + " %"
         }
 
         Text {
